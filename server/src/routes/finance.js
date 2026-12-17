@@ -551,7 +551,7 @@ const CLERK_TOOLS = [
         from: { type: 'string', description: 'YYYY-MM-DD, inclusive. Use with `to` for a range other than one month.' },
         to: { type: 'string', description: 'YYYY-MM-DD, exclusive.' },
         kind: { type: 'string', enum: ['expense', 'income'] },
-        limit: { type: 'integer', description: 'How many lines back, at most 200. Defaults to 60.' },
+        limit: { type: 'integer', description: 'How many lines back, at most 200. Defaults to 20 — ask for more only when the answer truly needs it.' },
       },
     },
   },
@@ -600,7 +600,7 @@ async function lookUpLines(userId, input = {}) {
     if (range) where.date = { gte: range.start, lt: range.end };
   }
 
-  const take = Math.min(Math.max(Math.round(Number(input.limit) || 60), 1), 200);
+  const take = Math.min(Math.max(Math.round(Number(input.limit) || 20), 1), 200);
   const rows = await prisma.ledgerEntry.findMany({
     where,
     orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
